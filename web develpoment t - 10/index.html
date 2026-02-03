@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Survey Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <form id="surveyForm" onsubmit="event.preventDefault(); handleSubmit();">
+            <h1>About Yourself</h1>
+            <div class="form-group" id="name-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" onblur="validateField('name')" required>
+                <span class="validation-icon" id="name-icon"></span>
+                <span class="error-message" id="name-error"></span>
+            </div>
+            <div class="form-group" id="email-group">
+                <label for="email">Email ID:</label>
+                <input type="email" id="email" name="email" onblur="validateField('email')" required>
+                <span class="validation-icon" id="email-icon"></span>
+                <span class="error-message" id="email-error"></span>
+            </div>
+            <div class="form-group" id="password-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" onblur="validateField('password')" required>
+                <span class="validation-icon" id="password-icon"></span>
+                <span class="error-message" id="password-error"></span>
+            </div>
+            <div class="form-group" id="mobile-group">
+                <label for="mobile">Mobile Number:</label>
+                <input type="tel" id="mobile" name="mobile" onblur="validateField('mobile')" required>
+                <span class="validation-icon" id="mobile-icon"></span>
+                <span class="error-message" id="mobile-error"></span>
+            </div>
+            <div class="form-group" id="dob-group">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" onblur="validateField('dob')" required>
+                <span class="validation-icon" id="dob-icon"></span>
+                <span class="error-message" id="dob-error"></span>
+            </div>
+            <div class="form-group radio-group" id="rating-group-outer" onblur="validateRadioOrCheckbox('rating', 'rating-group-outer')">
+                <label for="rating">Rating:</label><br>
+                <div class="options-container">
+                    <br>
+                    <input type="radio" name="rating" id="rating1" value="1" required> <label for="rating1">1 ⭐</label>
+                    <br>
+                    <input type="radio" name="rating" id="rating2" value="2"> <label for="rating2">2 ⭐</label>
+                    <br>
+                    <input type="radio" name="rating" id="rating3" value="3"> <label for="rating3">3 ⭐</label>
+                    <br>
+                    <input type="radio" name="rating" id="rating4" value="4"> <label for="rating4">4 ⭐</label>
+                    <br>
+                    <input type="radio" name="rating" id="rating5" value="5"> <label for="rating5">5 ⭐</label>
+                </div>
+                <span class="error-message" id="rating-error"></span>
+            </div>
+            <div class="form-group checkbox-group" id="interests-group-outer" onblur="validateRadioOrCheckbox('interests', 'interests-group-outer')">
+                <label for="interests">Interests:</label><br>
+                <div class="options-container">
+                    <br>
+                    <input type="checkbox" name="interests" id="int_sports" value="Sports"> <label for="int_sports">Sports</label>
+                    <br>
+                    <input type="checkbox" name="interests" id="int_music" value="Music"> <label for="int_music">Music</label>
+                    <br>
+                    <input type="checkbox" name="interests" id="int_coding" value="Coding"> <label for="int_coding">Coding</label>
+                    <br>
+                    <input type="checkbox" name="interests" id="int_reading" value="Reading"> <label for="int_reading">Reading</label>
+                    <br>
+                    <input type="checkbox" name="interests" id="int_travel" value="Travel"> <label for="int_travel">Travel</label>
+                </div>
+                <span class="error-message" id="interests-error"></span>
+            </div>
+            <div class="button-group">
+                <button type="button" onclick="handleReset()">Reset</button>
+                <button type="button" onclick="displayFormData()">Display</button>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

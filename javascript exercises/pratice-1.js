@@ -1,0 +1,13 @@
+let s1 = "Hello";
+let s2 = "WorLD";
+let s3 = "ABC";
+console.log("Hi".concat(" JS"));
+console.log(s1.at(-1));
+console.log(s1.slice(1,4));
+console.log(s1.substring(1,4));
+console.log(s1.substr(1,3));
+console.log(s2.toUpperCase());
+console.log(s2.toLowerCase());
+console.log(s1.length);
+console.log(s2.charAt(2));
+console.log(s3.charCodeAt(0));

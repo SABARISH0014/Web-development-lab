@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Ion Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>G-Ion Services</h1>
+
+    <form id="details" onsubmit="return handleSubmit()">
+        <fieldset>
+            <legend>Employee Feedback:</legend>
+
+            <label for="name1">Name:</label>
+            <input type="text" id="name1" name="name1" placeholder="Enter your name" onblur="validateName()">
+            <span id="nameError" class="error"></span><br>
+
+            <label for="email">Email ID:</label>
+            <input type="text" id="email" name="email" placeholder="Enter your email id" onblur="validateEmail()">
+            <span id="emailError" class="error"></span><br>
+
+            <label for="eid">Employee ID:</label>
+            <input type="text" id="eid" name="eid" placeholder="Enter your Employee ID" onblur="validateEmpId()">
+            <span id="eidError" class="error"></span><br>
+
+            <label for="dept">Department:</label>
+            <select name="dept" id="dept" onblur="validateDept()">
+                <option value="" disabled selected>Select department</option>
+                <option value="HR">HR</option>
+                <option value="Development">Development</option>
+                <option value="Sales">Sales</option>
+                <option value="Marketing">Marketing</option>
+            </select>
+            <span id="deptError" class="error"></span><br>
+
+            <label for="satisfaction">Satisfaction:</label><br>
+            <div class="rating">
+                <label>⭐</label>
+                    <input type="radio" name="satisfaction" value="1">
+                <label>⭐⭐</label>
+                    <input type="radio" name="satisfaction" value="2">
+                <label>⭐⭐⭐</label>
+                    <input type="radio" name="satisfaction" value="3">
+                <label>⭐⭐⭐⭐</label>
+                    <input type="radio" name="satisfaction" value="4">
+                <label>⭐⭐⭐⭐⭐</label>
+                    <input type="radio" name="satisfaction" value="5">
+            </div>
+            <span id="satisfactionError" class="error"></span><br>
+
+            <label for="comment">Comments:</label><br>
+            <textarea name="comment" id="comment" placeholder="Write some comments!"></textarea><br>
+
+            <div class="buttons">
+                <button type="reset" onclick="resetForm()">Reset</button>
+                <button type="submit">Submit</button>
+            </div>
+        </fieldset>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

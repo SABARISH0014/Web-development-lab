@@ -1,0 +1,132 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    position: relative; 
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"] {
+    width: 100%;
+    padding: 10px 40px 10px 10px; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.error-input {
+    border-color: #e74c3c !important; 
+}
+
+.success-input {
+    border-color: #2ecc71 !important;
+}
+
+.error-message {
+    color: #e74c3c; 
+    font-size: 0.9em;
+    height: 1.2em;
+    display: block;
+    margin-top: 4px;
+}
+
+.validation-icon {
+    position: absolute;
+    right: 10px;
+    top: 35px;
+    font-size: 1.2em;
+}
+
+.validation-icon.success::after {
+    content: "✔";
+    color: #2ecc71;
+}
+
+.validation-icon.error::after {
+    content: "✖";
+    color: #e74c3c;
+}
+
+.radio-group .options-container,
+.checkbox-group .options-container {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.radio-group.error-input .options-container,
+.checkbox-group.error-input .options-container {
+    border-color: #e74c3c !important;
+}
+
+.radio-group.success-input .options-container,
+.checkbox-group.success-input .options-container {
+    border-color: #2ecc71 !important;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"] {
+    background-color: #3498db;
+    color: white;
+}
+
+button[onclick="displayFormData()"] {
+    background-color: #f39c12;
+    color: white;
+}
+
+button[onclick="handleReset()"] {
+    background-color: #ecf0f1;
+    color: #333;
+    border: 1px solid #ccc;
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extract Dates</title>
+</head>
+<body>
+    <textarea id="inputText" rows="6" cols="60" placeholder="Enter text with dates..."></textarea>
+    <br>
+    <button onclick="extractDates()">Extract Dates</button>
+    <div id="result"></div>
+
+    <script>
+        function extractDates() {
+            const text = document.getElementById('inputText').value;
+            const dateRegex = /\b\d{2}-[A-Z]{3}-\d{4}\b/g;
+            const matches = text.match(dateRegex) || [];
+            document.getElementById('result').innerText = matches.join(', ');
+        }
+    </script>
+</body>
+</html>

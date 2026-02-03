@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 class="success">Form Submitted Successfully!</h2>
+        <div id="details"></div>
+    </div>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem("feedback"));
+        if (data) {
+            document.getElementById("details").innerHTML = `
+                <p><b>Name:</b> ${data.name}</p>
+                <p><b>Email:</b> ${data.email}</p>
+                <p><b>Employee ID:</b> ${data.eid}</p>
+                <p><b>Department:</b> ${data.dept}</p>
+                <p><b>Satisfaction:</b> ${data.satisfaction}⭐</p>
+                <p><b>Comments:</b> ${data.comment}</p>
+            `;
+            localStorage.removeItem("feedback");
+        }
+    </script>
+</body>
+</html>

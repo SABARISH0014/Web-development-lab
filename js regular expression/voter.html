@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter ID Validation</title>
+</head>
+<body>
+    <h2>Voter ID Validation</h2>
+    <form id="voterForm">
+        <label for="country">Country:</label>
+        <select id="country">
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+        </select><br><br>
+        <label for="voterId">Voter ID:</label>
+        <input type="text" id="voterId" required>
+        <button type="submit">Validate</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        const regexes = {
+            india: /^[A-Za-z]{4}\d{6}$/,
+            usa: /^\d{3}-\d{2}-\d{4}$/,
+            uk: /^\d{8}$/
+        };
+
+        document.getElementById('voterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const country = document.getElementById('country').value;
+            const voterId = document.getElementById('voterId').value.trim();
+            const regex = regexes[country];
+            const result = document.getElementById('result');
+            if (regex.test(voterId)) {
+                result.textContent = 'Valid Voter ID!';
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Invalid Voter ID!';
+                result.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

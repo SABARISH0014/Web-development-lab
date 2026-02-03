@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>File Handling Output</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">File Handling Output Viewer</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">Employee Login</div>
+                <div class="card-body">
+                    <iframe src="/EmpLogin.txt" width="100%" height="250"></iframe>
+                </div>
+            </div>
+        </div>
+
+<div class="col-md-4">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">Products File</div>
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0" id="prodTable">
+                    <thead>
+                        <tr>
+                            <th>ProdID</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">Food Orders</div>
+                <div class="card-body">
+                    <iframe src="/Orders.json" width="100%" height="250"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadProducts() {
+    const response = await fetch("/Prod.csv");
+    const text = await response.text();
+    const lines = text.trim().split("\n");
+
+    const tbody = document.querySelector("#prodTable tbody");
+    tbody.innerHTML = "";
+
+    // Skip header row (index 0)
+    for (let i = 1; i < lines.length; i++) {
+        const row = lines[i].split(",");
+        const tr = document.createElement("tr");
+
+        row.forEach(col => {
+            const td = document.createElement("td");
+            td.textContent = col;
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    }
+}
+
+loadProducts();
+</script>
+
+
+</body>
+</html>

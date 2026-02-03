@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Binary Prefixer</title>
+</head>
+<body>
+    <script>
+        function prefixBinaryNumbers(text) {
+            return text.replace(/\b[01]+\b/g, '\\b$&');
+        }
+        const input = "The value 10110 and 1100 are binary and also 110";
+        const output = prefixBinaryNumbers(input);
+        console.log(output);
+    </script>
+</body>
+</html>

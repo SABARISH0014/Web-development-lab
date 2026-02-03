@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Survey Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form>
+        <h1>About Yourself</h1>
+        <div>
+        <label for="name">Name:</label>
+        <input type="text" onblur="validate('name')"  required>
+        </div>
+        <div>
+        <label for="email">Email ID:</label>
+        <input type="email" onblur="validate('email')"  required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+        <input type="password" onblur="validate('password')"  required>
+        </div>
+        <div>
+             <label for="phone">Mobile Number:</label>
+        <input type="number" onblur="validate('phone')"  required>
+        </div>
+        <div>
+        <label for="dob">Date of Birth:</label>
+        <input type="date"  required>
+        </div>
+        <div>
+        <label for="rating">Rating:</label>
+        <br>
+        <input type="radio" name="rating" id="rating1" value="1">
+        <label for="rating1">1 ⭐</label>
+        <br>
+        <input type="radio" name="rating" id="rating2" value="2">
+        <label for="rating2">2 ⭐</label>
+        <br>
+        <input type="radio" name="rating" id="rating3" value="3">
+        <label for="rating3">3 ⭐</label>
+        <br>
+        <input type="radio" name="rating" id="rating4" value="4">
+        <label for="rating4">4 ⭐</label>
+        <br>
+        <input type="radio" name="rating" id="rating5" value="5">
+        <label for="rating5">5 ⭐</label>
+        </div>
+        <div>
+        <label for="interests">Interests:</label>
+        <br>
+        <input type="checkbox">
+        <label for="interest">Sports</label>
+        <br>
+        <input type="checkbox">
+        <label for="interest">Music</label>
+        <br>
+        <input type="checkbox">
+        <label for="interest">Coding</label>
+        <br>
+        <input type="checkbox">
+        <label for="interest">Reading</label>
+        <br>
+        <input type="checkbox">
+        <label for="interest">Travel</label>
+        </div>
+        <button onclick="redirect()">Submit</button>
+    </form>
+<script src="script.js"></script>
+</body>
+</html>

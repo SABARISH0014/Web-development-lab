@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Details</title>
+    <link rel="icon" type="image/x-icon" href="google-forms.png">
+</head>
+<body>
+    <h2>About Myself</h2>
+    <form>
+        <fieldset id="personal">
+            <legend>Personal Details:</legend>
+        <label id="fname">First Name :</label>
+        <input type="text" placeholder="Enter your first name" pattern="[A-Za-z]{5,15}" required></input>
+        <br>
+        <label id="mname">Middle Name :</label>
+        <input type="text" placeholder="Enter your middle name" pattern="[A-Za-z]{5,15}"></input>
+        <br>
+        <label id="lname">Last Name :</label>
+        <input type="text" placeholder="Enter your last name" pattern="[A-Za-z]{0,15}" required></input>
+        <br>
+        <label id="dob">Date of Birth :</label>
+        <input type="date" min="1990-01-01" max="2005-01-01" required></input>
+        <br>
+        <label id="place">Place of Birth :</label>
+        <select name="place" id="place" required>
+            <option value="Ariyalur" selected>Ariyalur</option>
+<option value="Chengalpattu">Chengalpattu</option>
+<option value="Chennai">Chennai</option>
+<option value="Coimbatore">Coimbatore</option>
+<option value="Cuddalore">Cuddalore</option>
+<option value="Dharmapuri">Dharmapuri</option>
+<option value="Dindigul">Dindigul</option>
+<option value="Erode">Erode</option>
+<option value="Kallakurichi">Kallakurichi</option>
+<option value="Kancheepuram">Kancheepuram</option>
+<option value="Karur">Karur</option>
+<option value="Krishnagiri">Krishnagiri</option>
+<option value="Madurai">Madurai</option>
+<option value="Mayiladuthurai">Mayiladuthurai</option>
+<option value="Nagapattinam">Nagapattinam</option>
+<option value="Kanyakumari">Kanyakumari</option>
+<option value="Namakkal">Namakkal</option>
+<option value="Perambalur">Perambalur</option>
+<option value="Pudukottai">Pudukottai</option>
+<option value="Ramanathapuram">Ramanathapuram</option>
+<option value="Ranipet">Ranipet</option>
+<option value="Salem">Salem</option>
+<option value="Sivaganga">Sivaganga</option>
+<option value="Tenkasi">Tenkasi</option>
+<option value="Thanjavur">Thanjavur</option>
+<option value="Theni">Theni</option>
+<option value="Thiruvallur">Thiruvallur</option>
+<option value="Thiruvarur">Thiruvarur</option>
+<option value="Thoothukudi">Thoothukudi</option>
+<option value="Tiruchirappalli">Tiruchirappalli</option>
+<option value="Tirunelveli">Tirunelveli</option>
+<option value="Tirupathur">Tirupathur</option>
+<option value="Tiruppur">Tiruppur</option>
+<option value="Tiruvannamalai">Tiruvannamalai</option>
+<option value="The Nilgiris">The Nilgiris</option>
+<option value="Vellore">Vellore</option>
+<option value="Viluppuram">Viluppuram</option>
+<option value="Virudhunagar">Virudhunagar</option>
+        </select>
+        <br>
+        <label id="phoneno">Phone Number :</label>
+        <input type="number" pattern="[0-9]{10}" placeholder="Enter your phone number" required></input>
+        <br>
+        <label id="email">Email id :</label>
+        <input type="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$
+" placeholder="Enter your email id" required></input>
+        <br>
+        <label id="photo">Photo :</label>
+        <img src="passport.jpg" alt="photo" class="photo" width="192px" height="192px" >
+        <br>
+        </fieldset>
+        <fieldset id="hobbys">
+            <legend>Hobbys and Skills set:</legend>
+            <label id="hobby">Hobbies:</label><br>
+            <input type="checkbox"></input>
+            <label id="hobby1">Watching movies</label><br>
+            <input type="checkbox"></input>
+            <label id="hobby2">Listening to music</label><br>
+            <input type="checkbox"></input>
+            <label id="hobby3">Playing outdoor games</label><br>
+            <input type="checkbox"></input>
+            <label id="hobby4">Going for trekking</label><br>
+            <label id="skills">Skills:</label><br>
+            <input type="checkbox"></input>
+            <label id="skill1" required>Dancing</label><br>
+            <input type="checkbox"></input>
+            <label id="skill2">Singing</label><br>
+            <input type="checkbox"></input>
+            <label id="skill3">Playing Cricket</label><br>
+            <input type="checkbox"></input>
+            <label id="skill4">Acting</label><br>
+            <input type="checkbox"></input>
+            <label id="skill5">Reading</label><br>
+            <input type="checkbox"></input>
+            <label id="skill5">Typing</label><br>
+        </fieldset>
+         <fieldset id="residence">
+            <legend>Residence Details:</legend>
+            <label id="stay">Accommodation Type:</label><br>
+            <input type="radio" name="Accommodation" required></input>
+            <label id="stay1">Day Scholar</label><br>
+            <input type="radio" name="Accommodation"></input>
+            <label id="stay2">Hostel(College Hostel)</label><br>
+            <input type="radio" name="Accommodation"></input>
+            <label id="stay3">PG Hostel</label><br>
+            <input type="radio" name="Accommodation"></input>
+            <label id="stay4">Private Room</label><br>
+            <input type="radio" name="Accommodation"></input>
+            <label id="stay5">Rented Room/House</label><br>
+        </fieldset>
+        <fieldset id="about">
+            <legend>About Me:</legend>
+            <label id="abo">About Yourself:</label>
+            <textarea name="about" id="about" rows="6" cols="60" placeholder="Type About Yourself" required></textarea><br>
+            <button type="submit" title="Click here upon checking the details">Submit</button>
+        </fieldset>
+    </form>      
+    <style>
+        body{
+            background-color: rgb(206, 255, 251);
+        }
+        h2{
+          text-align: center;
+          font-size: 35px;
+          font-style: normal;
+          font-family: 'Times New Roman', Times, serif;  
+          color: rgb(44, 44, 44);
+        }
+         #personal,#hobbys,#residence,#about{
+                width: 500px;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 1.5px 5px rgb(2, 2, 2);
+                margin: 50px auto;
+                background-color: aliceblue;
+        }
+        #personal{
+                border: 2px solid rgb(255, 251, 1);
+        }
+        #hobbys{
+                border: 2px solid rgb(255, 174, 0);
+        }
+        #residence{
+                border: 2px solid rgb(255, 123, 0);
+        }
+        #about{
+                border: 2px solid rgb(255, 72, 0);
+        }
+       #personal legend,
+       #hobbys legend,
+       #residence legend,
+       #about legend{
+                display: block;
+                margin-bottom: 10px;
+                font-size: 30px;
+                font-family: 'Times New Roman', Times, serif;
+                font-weight: bold;
+                color: rgb(66, 66, 66);
+       } 
+        #personal label,
+        #about label{
+            display: block;
+            margin: 0 auto 30px;
+            width: 300px;
+                text-align: center;
+                font-size: 25px;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                color: rgb(59, 59, 59);
+       }
+        #hobbys label,
+        #residence label{
+            display: inline-block;
+            margin-bottom: 20px;
+            vertical-align: middle;
+            width: auto;
+                text-align: left;
+                font-size: 25px;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                color: rgb(59, 59, 59);
+        }
+       #personal input[type="text"],
+       #personal input[type="date"],
+       #personal select,
+       #personal input[type="number"],
+       #personal input[type="email"],
+        #about textarea{
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid black;
+            border-radius: 8px;
+            box-sizing: border-box;
+            display: block;
+            margin: 0 auto 30px;
+            width: 300px;
+                text-align: center;
+                font-size: 20px;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                color: rgb(104, 96, 96);
+                margin-bottom: 30px;
+       }
+       #about button{
+        display: block;
+        margin: 0 auto 30px;
+        width: auto;
+        padding: 15px;
+        background-color: chartreuse;
+        border: 1px white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        text-align: center;
+        box-shadow: 0 1px 5px rgb(14, 13, 13);
+       }
+       #about button:hover{
+        background-color: darkgreen;
+       }
+        #hobbys input[type="checkbox"],
+        #residence input[type="radio"]{
+            vertical-align: middle;
+            margin-right: 15px;
+            width: auto;
+            padding: 0;
+            border: initial;
+            display: inline-block;
+            margin-bottom: 20px;
+       }
+       img{
+        display:block;
+        margin: auto;
+       }
+
+    </style>
+</body>
+</html>

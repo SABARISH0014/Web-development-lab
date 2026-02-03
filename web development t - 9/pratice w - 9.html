@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DOM Selection Lab</title>
+</head>
+<body>
+<h2 id="heading">Welcome to DOM Lab</h2>
+<p id="para1">This is the first paragraph.</p>
+<p class="intro">This is the second paragraph with class intro.</p>
+<p class="intro">This is the third paragraph with class intro.</p>
+<p name="note">This paragraph uses a name attribute.</p>
+<ul>
+<li class="item">Apple</li>
+<li class="item">Banana</li>
+<li class="item">Cherry</li>
+</ul>
+<button onclick="runCode()">Run</button>
+<button onclick="increase()">Font size</button>
+<button onclick="highlight()">Highlight List</button>
+<br>
+<input type="text" id="tag">
+<button onclick="submit()">Submit</button>
+<div id="output"></div>
+<script>
+function runCode() {
+// Students write their JavaScript code here
+//PART A : 1
+const text = document.getElementById("heading").innerHTML = "DOM Lab in Progress.";
+//PART A : 2
+const colour = document.getElementsByClassName("intro");
+for(let i =0; i < colour.length;i++){
+    colour[i].style.color = "blue";
+}
+//PART A : 3
+const tag = document.getElementsByTagName("p");
+const len = tag.length;
+const out = document.getElementById("output");
+out.textContent = `total <p> elements: ${len}`;
+//PART A : 4
+const name = document.getElementsByName("note");
+for(let i =0; i < name.length;i++){
+    name[i].style.backgroundColor = "grey";
+}
+//PART B : 5
+const bolder = document.querySelector("li");
+bolder.style.fontWeight = "bold";
+//PART B : 6
+document.querySelector("#para1").append("(Modified)");
+//PART B : 7
+const items = document.querySelectorAll(".item")
+for(let i =0; i < items.length;i++){
+    items[i].style.color = "green";
+}
+//PART B : 8
+const loops = document.querySelectorAll(".intro");
+for(let i=0;i<loops.length;i++){
+    console.log(loops[i]);
+}
+//PART C : 9
+const par1 = document.getElementById("para1");
+const par2 = document.querySelector("#para1");
+console.log(par1);
+console.log(par2);
+//PART C : 10
+const s1 = document.getElementsByClassName("intro")
+const s2 = document.querySelectorAll(".intro");
+console.log(s1);
+console.log(s2);
+//PART D : 11
+document.querySelector("ul li:last-child").innerHTML="Orange";
+//PART D : 12
+const add =document.querySelectorAll(".item");
+for(let i=0;i<add.length;i++){
+    const add1 = add[i];
+    add1.innerHTML = `${i + 1}.${add1.innerHTML}`;
+}
+//PART D : 13
+const new1 = document.getElementsByTagName("p");
+new1[1].style.display="none";
+//PART D : 14
+const new2 = document.querySelector("p.intro")
+new2.style.textDecoration="underline";
+//PART D : 15
+const back = document.getElementsByClassName("item");
+for(let i =0; i < back.length;i++){
+    back[i].style.backgroundColor = "lightyellow";
+}
+//PART E : 16
+const tag1 = document.querySelector("#heading");
+console.log(tag1.tagName);
+//PART E : 17
+document.querySelector("[name='note']").style.color="red";
+//PART E : 18
+const text1 = document.querySelectorAll("p");
+for(let i=0;i<text1.length;i++){
+    console.log(text1[i].innerHTML)
+}
+//PART E : 19
+const s3 = document.getElementById("para1");
+s3.setAttribute('id','firstPara');
+//PART E : 20
+const s4 = document.querySelector("ul");
+const s5 = document.createElement("li");
+s5.textContent="Grapes";
+s4.appendChild(s5);
+//PART F : 23
+const s6 = document.querySelectorAll(".intro")
+const len1 = s6.length;
+const out1 = document.getElementById("output");
+out.textContent = `total <p> elements: ${len1}`;
+//PART F : 25
+// Select the h2 element
+const h1 = document.querySelector("h2");
+h1.addEventListener('click', function() {
+    if (heading.style.color === 'red') {
+        heading.style.color = 'black';
+    } else {
+        heading.style.color = 'red';
+    }
+});
+
+}
+//PART F : 21
+function increase(){
+const p1 = document.querySelectorAll("p");
+for(let i=0;i<p1.length;i++){
+    const cp = p1[i];
+    const cs = window.getComputedStyle(cp, null);
+    const fs = cs.getPropertyValue("font-size");
+    const css = parseFloat(fs);
+    const ns = css + 2;
+    cp.style.fontSize = ns + "px";
+}
+}
+//PART F : 22
+function highlight(){
+const back = document.getElementsByClassName("item");
+for(let i =0; i < back.length;i++){
+    back[i].style.backgroundColor = "lightgreen";
+}
+}
+//PART F : 24
+function submit(){
+    const tag = document.getElementById('tag').value;
+    if(tag){
+        const s1 = document.getElementsByTagName(tag);
+        document.getElementById('output').textContent = `Number of "${tag}": ${s1.length}`;
+    }else{
+        document.getElementById('output').textContent = "Please enter a tag name.";
+    }
+}
+
+</script>
+</body>
+</html>

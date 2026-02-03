@@ -1,0 +1,6 @@
+[
+    { "item": "Burger", "qty": 2, "price": 120, "total": 240 },
+    { "item": "Pizza", "qty": 1, "price": 250, "total": 250 },
+    { "item": "Fried Rice", "qty": 3, "price": 90, "total": 270 },
+    { "item": "Noodles", "qty": 2, "price": 110, "total": 220 }
+]

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Details</title>
+</head>
+<body>
+    <h1>✅ Registration Successful!</h1>
+    <h2>Submitted Details:</h2>
+    
+    <div id="detailsContainer">
+    </div>
+
+    <script>
+        function displaySubmittedData() {
+            const dataString = sessionStorage.getItem('submittedFormData');
+            const container = document.getElementById('detailsContainer');
+
+            if (dataString) {
+                try {
+                    const data = JSON.parse(dataString);
+
+                    container.innerHTML = `
+                        <p><strong>Name:</strong> ${data.name}</p>
+                        <p><strong>Email:</strong> ${data.email}</p>
+                        <p><strong>Gender:</strong> ${data.gender}</p>
+                        <p><strong>Course:</strong> ${data.course}</p>
+                        <p><strong>Hobbies:</strong> ${data.hobbies}</p>
+                    `;
+                    
+                    sessionStorage.removeItem('submittedFormData'); 
+                } catch (e) {
+                    container.innerHTML = '<p>Error loading submission data.</p>';
+                }
+            } else {
+                container.innerHTML = '<p>No submission data found. Please return to the <a href="index.html">registration form</a>.</p>';
+            }
+        }
+
+        displaySubmittedData();
+    </script>
+</body>
+</html>

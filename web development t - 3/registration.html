@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Code Odyssey 2025 - Registration</title>
+<style>
+  body {
+    background-image: url('background.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #f0f0f0;
+    background-color: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .registration-container {
+    background: linear-gradient(135deg, #fff2cc, #ffd580);
+    max-width: 420px;
+    width: 90%;
+    border-radius: 20px;
+    padding: 30px 35px;
+    box-shadow: 0 6px 24px rgba(255, 152, 0, 0.5);
+    color: #3a2e00;
+  }
+
+  .registration-container h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 25px;
+    color: #ff6f00;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 7px #e65100;
+    font-weight: 700;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #bf360c;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ffb347;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    border-color: #ff6f00;
+    box-shadow: 0 0 8px #ffb347;
+  }
+
+  button {
+    background-color: #ff9800;
+    color: #121212;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 10px #ffac33;
+  }
+
+  button:hover,
+  button:focus {
+    background-color: #ff6f00;
+    box-shadow: 0 0 15px #ff6f00;
+    outline: none;
+  }
+
+  .note {
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 14px;
+    color: #7b4a00;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="registration-container">
+    <h2>Register for Code Odyssey 2025</h2>
+    <form >
+      <label for="name">Name *</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="college">College/Organization *</label>
+      <input type="text" id="college" name="college" placeholder="Your college or organization" required />
+
+      <label for="team">Team Name (if any)</label>
+      <input type="text" id="team" name="team" placeholder="Your team name" />
+
+      <button type="submit" >Submit Registration</button>
+    </form>
+    <p class="note">* Required fields</p>
+  </div>
+</body>
+</html>

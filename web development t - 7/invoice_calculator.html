@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Ion Invoice Calculator</title>
+    <link rel="icon" href="letter-g.png" type="image/x-icon">
+</head>
+<body>
+    <h1>G-Ion Invoice Calculator</h1>
+    <p>Calculate & Conquer Your Invoices</p>
+    <form>
+    <table>
+        <tr>
+            <th>Item_No</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Price per unit in (₹)</th>
+            <th>Subtotal</th>
+        </tr>
+        <tr class="item">
+            <td>1</td>
+            <td><select name="product" id="one">
+                <option value="product" selected disabled>Select product</option>
+                <option value="product">Wooden Basket</option>
+                <option value="product">cricket Bat</option>
+                <option value="product">Cosco Ball</option>
+                <option value="product">Rin Liquid detergent (2l)</option>
+                <option value="product">Exo dishwash bar</option>
+            </select></td>
+            <td><select name="quantity" id="two" class="quality">
+                <option value="1">1</option>
+                 <option value="2">2</option>
+                  <option value="3">3</option>
+                   <option value="4">4</option>
+                    <option value="5">5</option>
+            </select>
+            </td>
+            <td><input type="number" class="price" min="0" required></td>
+            <td><input type="number" class="sub"  readonly></td>
+        </tr>
+        <tr class="item">
+            <td>2</td>
+            <td><select name="product" id="one">
+                <option value="product" selected disabled>Select product</option>
+                <option value="product">Wooden Basket</option>
+                <option value="product">cricket Bat</option>
+                <option value="product">Cosco Ball</option>
+                <option value="product">Rin Liquid detergent (2l)</option>
+                <option value="product">Exo dishwash bar</option>
+            </select></td>
+            <td><select name="quantity" id="two" class="quality">
+                 <option value="1">1</option>
+                 <option value="2">2</option>
+                  <option value="3">3</option>
+                   <option value="4">4</option>
+                    <option value="5">5</option>
+            </select>
+            </td>
+            <td><input type="number" class="price" min="0" required></td>
+            <td><input type="number" class="sub" readonly></td>
+        </tr>
+        <tr class="item">
+            <td>3</td>
+            <td><select name="product" id="one">
+                <option value="product" selected disabled>Select product</option>
+                <option value="product">Wooden Basket</option>
+                <option value="product">cricket Bat</option>
+                <option value="product">Cosco Ball</option>
+                <option value="product">Rin Liquid detergent (2l)</option>
+                <option value="product">Exo dishwash bar</option>
+            </select></td>
+            <td><select name="quantity" id="two" class="quality">
+                 <option value="1">1</option>
+                 <option value="2">2</option>
+                  <option value="3">3</option>
+                   <option value="4">4</option>
+                    <option value="5">5</option>
+            </select>
+            </td>
+            <td><input type="number" class="price" min="0" required></td>
+            <td><input type="number" class="sub" readonly></td>
+        </tr>
+        <tr class="item">
+            <td>4</td>
+            <td><select name="product" id="one">
+                <option value="product" selected disabled>Select product</option>
+                <option value="product">Wooden Basket</option>
+                <option value="product">cricket Bat</option>
+                <option value="product">Cosco Ball</option>
+                <option value="product">Rin Liquid detergent (2l)</option>
+                <option value="product">Exo dishwash bar</option>
+            </select></td>
+            <td><select name="quantity" id="two" class="quality">
+                 <option value="1">1</option>
+                 <option value="2">2</option>
+                  <option value="3">3</option>
+                   <option value="4">4</option>
+                    <option value="5">5</option>
+            </select>
+            </td>
+            <td><input type="number" class="price" min="0" required></td>
+            <td><input type="number" class="sub" readonly></td>
+        </tr>
+        <tr class="item">
+            <td>5</td>
+            <td><select name="product" id="one">
+                <option value="product" selected disabled>Select product</option>
+                <option value="product">Wooden Basket</option>
+                <option value="product">cricket Bat</option>
+                <option value="product">Cosco Ball</option>
+                <option value="product">Rin Liquid detergent (2l)</option>
+                <option value="product">Exo dishwash bar</option>
+            </select></td>
+            <td><select name="quantity" id="two" class="quality"> 
+                 <option value="1">1</option>
+                 <option value="2">2</option>
+                  <option value="3">3</option>
+                   <option value="4">4</option>
+                    <option value="5">5</option>
+            </select>
+            </td>
+            <td><input type="number" class="price" min="0" required></td>
+            <td><input type="number" class="sub" readonly></td>
+        </tr>
+        <tr>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td>GST/Tax (in %)</td>
+            <td><input type="number" id="tax" value="18" readonly></td>
+        </tr>
+        <tr>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td>Discount (in %)</td>
+            <td><input type="number" id="discount" value="20" readonly></td>
+        </tr>
+        <tr>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td id="hi"></td>
+            <td>Grand total in (₹)</td>
+            <td><input type="number" id="final" readonly></td>
+        </tr>
+    </table>
+    <button type="button" id="calculate">Calculate Grand Total</button>
+    <br>
+    <label for="payment">Payment Methods:</label>
+    <br>
+    <select name="option" id="three">
+        <option value="option" selected disabled>Select your Payment Method</option>
+        <option value="Debit/Credit Card">Debit/Credit Card</option>
+        <option value="Internet Banking">Internet Banking</option>
+        <option value="UPI Payment">UPI Payment</option>
+    </select>
+    <br>
+    <button type="button" id="payment">Make Payment</button>
+</form>
+<footer>&copy; 2025 G-Ion. All rights reserved.</footer>
+<style>
+    h1{
+        text-align: center;
+        font-size: 30px;
+        color: rgb(194, 255, 255);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body{
+        background-image: url(background.avif);
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    p{
+        text-align: center;
+        font-size: 18px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin-bottom: 50px;
+        color: rgb(222, 255, 255);
+    }
+    table {
+        border-radius: 10px;
+        border-collapse: separate; 
+        border-spacing: 0; 
+        border: none;     
+        box-shadow: 3px 3px 5px rgb(49, 47, 47);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    th, td {
+        border: 3px solid beige;
+        padding: 10px 10px 10px;
+        font-size: 20px;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    tr:first-child th:first-child {
+        border-top-left-radius: 7px;
+    }
+    tr:first-child th:last-child {
+        border-top-right-radius: 7px;
+    }
+    tr:last-child td:first-child {
+        border-bottom-left-radius: 7px;
+    }
+    tr:last-child td:last-child {
+        border-bottom-right-radius: 7px;
+    }
+    #hi{
+        border: none;
+    }
+    th{
+        font-size: 25px;
+        font-weight: bold;
+        color: rgb(138, 193, 255);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    td{
+        font-size: 20px;
+        text-align: center;
+        color: rgb(5, 59, 63);
+        font-weight: bold;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    table{
+        box-shadow: 3px 3px 5px rgb(49, 47, 47);
+        border-radius: 10px;
+    }
+    #calculate, #payment{
+        font-size: 15px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 10px;
+        margin-top: 40px;
+        height: 40px;
+        width: 200px;
+        color: white;
+        background-color: rgb(4, 134, 255);
+        box-shadow: 3px 3px 5px rgb(49, 47, 47);
+    }
+    #calculate:hover, #payment:hover{
+        background-color: rgb(8, 177, 255);
+        transition: 0.5s;
+    }
+    label{
+        display: block;
+       font-size: 25px;
+       font-weight: bold;
+       text-align: center;
+       margin-top: 15px;
+       color: rgb(194, 255, 255);
+    }
+    #three{
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-size: 20px;
+        border-radius: 5px;
+        height: 40px;
+    }
+    option{
+        text-align: center;
+    }
+    #one{
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-size: 20px;
+        border-radius: 5px;
+        height: 40px;
+    }
+    #two{
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-size: 20px;
+        border-radius: 5px;
+        height: 40px;
+    }
+    input{
+        width: auto;
+        height: 35px;
+        border-radius: 5px;
+        text-align: center;
+    }
+    footer{
+        text-align: center;
+        font-size: 20px;
+        padding: 60px 0 20px;
+        color: aliceblue;
+    }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const item = document.querySelectorAll('.item');
+    const calculate = document.getElementById('calculate');
+    const tax = document.getElementById('tax');
+    const discount = document.getElementById('discount');
+    const final = document.getElementById('final');
+    const paymentSelectElement = document.getElementById('three'); 
+    const payment = document.getElementById('payment');
+    
+    calculate.addEventListener('click', Invoice);
+    payment.addEventListener('click', handlePayment);
+
+    function Invoice() {
+        let gt = 0;
+
+        item.forEach(row => {
+            const quantity = row.querySelector('.quality');
+            const price = row.querySelector('.price');
+            const sub = row.querySelector('.sub');
+
+            const quantityinput = parseFloat(quantity.value) || 0;
+            const priceinput = parseFloat(price.value) || 0;
+
+            const subtotal = quantityinput * priceinput;
+            
+            sub.value = subtotal.toFixed(2);
+            gt += subtotal;
+        });
+        
+        const taxrate = parseFloat(tax.value) / 100 || 0.18; 
+        const discountrate = parseFloat(discount.value) / 100 || 0.20;
+
+        const discountamt = gt * discountrate;
+        const tad = gt - discountamt;
+        const taxamt = tad * taxrate;
+        const finalamt = tad + taxamt;
+
+        final.value = finalamt.toFixed(2);
+
+        alert(`Calculations complete! Final Amount: ₹${finalamt.toFixed(2)}`);
+    }
+
+    function handlePayment() {
+        const finalamt = final.value;
+        const paymentValue = paymentSelectElement.value;
+        const paymentText = paymentSelectElement.options[paymentSelectElement.selectedIndex].text;
+
+        if (finalamt === "" || parseFloat(finalamt) === 0) {
+            alert("Please calculate the Grand Total before proceeding to payment.");
+            return;
+        }
+        
+        if (paymentValue === "option") {
+            alert("Please select a payment method.");
+            return;
+        }
+        
+        alert(`Simulating payment of ₹${finalamt} via ${paymentText}...`);
+    }
+});
+</script>
+</body>
+</html>

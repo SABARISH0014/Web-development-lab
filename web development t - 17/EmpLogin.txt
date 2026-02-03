@@ -1,0 +1,5 @@
+{"empID":101,"date":"2025-11-21","timeIn":"09:45","timeOut":"17:00"}
+{"empID":102,"date":"2025-11-21","timeIn":"10:30","timeOut":"18:15"}
+{"empID":103,"date":"2025-11-21","timeIn":"11:05","timeOut":"19:00"}
+{"empID":104,"date":"2025-11-20","timeIn":"09:10","timeOut":"17:30"}
+{"empID":105,"date":"2025-11-21","timeIn":"12:20","timeOut":"20:10"}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PSC</title>
+    <link rel="icon" href="https://img.icons8.com/?size=100&id=26218&format=png&color=000000" type="image/x-icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            background-color: antiquewhite;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 150px;
+            color: #333;
+
+        }
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 32px 24px 24px 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        label {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        input[type="password"] {
+            width: 90%;
+            padding: 8px;
+            font-size: 1em;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .message {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .message.valid {
+            color: #2e8b57;
+        }
+        .message.invalid {
+            color: #d32f2f;
+        }
+        ul.criteria {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+            margin-left: 10px;
+        }
+        ul.criteria li {
+            margin: 6px 0;
+            font-size: 0.98em;
+            line-height: 1.4;
+        }
+        .valid-criteria {
+            color: #2e8b57;
+        }
+        .invalid-criteria {
+            color: #d32f2f;
+        }
+        button {
+            margin-top: 18px;
+            padding: 8px 24px;
+            font-size: 1em;
+            border: none;
+            border-radius: 4px;
+            background: #1976d2;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Passowrd Strength Check :</h1>
+    <div class="container">
+        <form id="registrationForm" autocomplete="off">
+            <label for="password">Enter Password:</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" />
+            <div id="outputMessage" class="message"></div>
+            <ul class="criteria" id="criteriaList"></ul>
+            <button type="submit" id="submitBtn">Register</button>
+        </form>
+    </div>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const outputMessage = document.getElementById('outputMessage');
+        const criteriaList = document.getElementById('criteriaList');
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        outputMessage.style.display = 'none';
+        criteriaList.style.display = 'none';
+        submitBtn.style.display = 'none';
+        const rules = [
+            {
+            test: pwd => pwd.length >= 8,
+            message: 'Must be at least 8 characters'
+            },
+            {
+            test: pwd => /[A-Z]/.test(pwd),
+            message: 'Must contain one uppercase letter'
+            },
+            {
+            test: pwd => /[a-z]/.test(pwd),
+            message: 'Must contain one lowercase letter'
+            },
+            {
+            test: pwd => /[0-9]/.test(pwd),
+            message: 'Must contain one numeric digit'
+            },
+            {
+            test: pwd => /[@#$%&*]/.test(pwd),
+            message: 'Must contain one special character (@, #, $, %, &, *)'
+            },
+            {
+            test: pwd => !/\s/.test(pwd),
+            message: 'Must not contain spaces'
+            }
+        ];
+
+        passwordInput.addEventListener('input', function() {
+            if (passwordInput.value.length === 0) {
+            outputMessage.style.display = 'none';
+            criteriaList.style.display = 'none';
+            submitBtn.style.display = 'none';
+            } else {
+            outputMessage.style.display = '';
+            criteriaList.style.display = '';
+            submitBtn.style.display = '';
+            }
+        });
+
+        function validatePassword(pwd) {
+            return rules.map(rule => rule.test(pwd));
+        }
+
+        function updateUI() {
+            const pwd = passwordInput.value;
+            const results = validatePassword(pwd);
+
+            criteriaList.innerHTML = '';
+            rules.forEach((rule, idx) => {
+                const li = document.createElement('li');
+                li.textContent = rule.message;
+                li.className = results[idx] ? 'valid-criteria' : 'invalid-criteria';
+                criteriaList.appendChild(li);
+            });
+
+            const missing = rules
+                .map((rule, idx) => !results[idx] ? rule.message : null)
+                .filter(Boolean);
+
+            if (missing.length === 0) {
+                outputMessage.textContent = 'Password is strong and valid.';
+                outputMessage.className = 'message valid';
+                submitBtn.disabled = false;
+            } else {
+                outputMessage.textContent = 'Password is invalid. Please follow the rules below.';
+                outputMessage.className = 'message invalid';
+                submitBtn.disabled = true;
+            }
+        }
+
+        passwordInput.addEventListener('input', updateUI);
+
+        form.addEventListener('submit', function(e) {
+            const pwd = passwordInput.value;
+            const results = validatePassword(pwd);
+            if (results.some(valid => !valid)) {
+                e.preventDefault();
+                updateUI();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Digital Clock</title>
+    <style>
+      body {
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        font-size: 3em;
+        background-color: #111;
+        color: #0f0;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      function updateClock() {
+        let now = new Date();
+        let time = now.toLocaleTimeString();
+        document.body.innerHTML = time;
+      }
+      setInterval(updateClock, 1000);
+      updateClock(); // run once immediately
+    </script>
+  </body>
+</html>
